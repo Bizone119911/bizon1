@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIZON | Premium Menswear</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f7f3;color:#25251f;font-family:Arial,sans-serif}
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:22px 20px;background:#f8f7f3;
+ position:sticky;top:0;z-index:5;
+ border-bottom:1px solid #e8e5dc
+}
+.logo{font-size:29px;font-weight:900;letter-spacing:7px}
+.nav{display:flex;gap:16px;font-size:11px;letter-spacing:1px}
+.nav a{color:#333;text-decoration:none}
+.bag{border:1px solid #333;background:transparent;padding:10px 13px}
+.hero{
+ min-height:480px;padding:65px 25px;
+ background:#eae6dc;display:flex;flex-direction:column;
+ justify-content:center
+}
+.eyebrow{font-size:10px;letter-spacing:4px;color:#777}
+.hero h1{font-size:clamp(55px,12vw,90px);line-height:.92;margin:22px 0;font-weight:900}
+.hero p{font-size:14px;color:#666;line-height:1.7;max-width:270px}
+.cta{background:#292921;color:white;padding:15px 23px;border:0;width:max-content;margin-top:15px;font-size:11px;letter-spacing:2px}
+.strip{text-align:center;padding:15px;background:#d9d4c8;font-size:10px;letter-spacing:3px}
+.section{padding:30px 15px}
+.heading{display:flex;justify-content:space-between;align-items:center}
+.heading h2{font-size:23px;letter-spacing:2px}
+.heading span{font-size:10px;color:#888}
+.categories{display:flex;gap:9px;overflow:auto;padding:10px 0 20px}
+.categories button{background:transparent;border:1px solid #ccc;padding:10px 16px;white-space:nowrap;font-size:10px;letter-spacing:1px}
+.categories button.active{background:#292921;color:white;border-color:#292921}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.product{background:#efede6;overflow:hidden}
+.product img{width:100%;height:210px;object-fit:cover;display:block}
+.info{padding:13px}
+.tag{font-size:9px;letter-spacing:2px;color:#888}
+.info h3{font-size:14px;margin:9px 0}
+.price{font-size:14px;font-weight:bold}
+.info button{
+ width:100%;padding:12px;margin-top:12px;
+ background:#292921;color:white;border:0;
+ font-size:10px;letter-spacing:1px
+}
+.story{
+ margin:20px 15px;background:#e9e5db;
+ padding:45px 22px;text-align:center
+}
+.story h2{font-size:32px;letter-spacing:3px}
+.story p{color:#777;font-size:13px;line-height:1.8}
+footer{padding:35px 20px;background:#292921;color:#ccc;text-align:center}
+footer h2{color:white;font-size:30px;letter-spacing:8px}
+#bagPanel{
+ display:none;position:fixed;inset:0;background:#0008;
+ z-index:20;align-items:flex-end;justify-content:center
+}
+.panel{background:#f8f7f3;color:#25251f;width:100%;max-width:500px;padding:25px;border-radius:15px 15px 0 0}
+.panel button{padding:10px;border:0;background:#292921;color:white}
+@media(min-width:650px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .section{padding:40px 7%}
+ .hero{padding-left:10%;min-height:570px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">BIZON</div>
+<nav class="nav">
+<a href="#shop">SHOP</a>
+<a href="#story">ABOUT</a>
+</nav>
+<button class="bag" onclick="openBag()">BAG (<span id="count">0</span>)</button>
+</header>
+
+<section class="hero">
+<span class="eyebrow">BIZON / MEN'S COLLECTION</span>
+<h1>LESS<br>BUT<br>BETTER.</h1>
+<p>Everyday essentials. Premium comfort. Designed for movement.</p>
+<button class="cta" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">EXPLORE COLLECTION ↗</button>
+</section>
+
+<div class="strip">MEN'S SPORTSWEAR · EVERYDAY STYLE · BIZON</div>
+
+<section class="section" id="shop">
+<div class="heading">
+<h2>NEW ARRIVALS</h2>
+<span>COLLECTION 01</span>
+</div>
+
+<div class="categories">
+<button class="active" onclick="filter('all',this)">ALL</button>
+<button onclick="filter('shirts',this)">T-SHIRTS</button>
+<button onclick="filter('pants',this)">PANTS</button>
+<button onclick="filter('active',this)">ACTIVEWEAR</button>
+</div>
+
+<div class="grid">
+
+<div class="product" data-type="shirts">
+<img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600" alt="Men's white t shirt">
+<div class="info"><span class="tag">ESSENTIALS</span>
+<h3>Classic White Tee</h3><div class="price">Rs. 2,499</div>
+<button onclick="add('Classic White Tee',2499)">ADD TO BAG +</button></div>
+</div>
+
+<div class="product" data-type="shirts">
+<img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600" alt="Men's black t shirt">
+<div class="info"><span class="tag">EVERYDAY</span>
+<h3>Midnight Oversized Tee</h3><div class="price">Rs. 2,799</div>
+<button onclick="add('Midnight Oversized Tee',2799)">ADD TO BAG +</button></div>
+</div>
+
+<div class="product" data-type="shirts">
+<img src="https://images.unsplash.com/photo-1622445275463-afa2ab738c34?w=600" alt="Men's graphic tee">
+<div class="info"><span class="tag">STREETWEAR</span>
+<h3>Graphic Essential Tee</h3><div class="price">Rs. 2,999</div>
+<button onclick="add('Graphic Essential Tee',2999)">ADD TO BAG +</button></div>
+</div>
+
+<div class="product" data-type="pants">
+<img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600" alt="Men's joggers">
+<div class="info"><span class="tag">COMFORT</span>
+<h3>Relaxed Fit Joggers</h3><div class="price">Rs. 3,499</div>
+<button onclick="add('Relaxed Fit Joggers',3499)">ADD TO BAG +</button></div>
+</div>
+
+<div class="product" data-type="pants">
+<img src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600" alt="Men's cargo pants">
+<div class="info"><span class="tag">UTILITY</span>
+<h3>Classic Cargo Pants</h3><div class="price">Rs. 3,799</div>
+<button onclick="add('Classic Cargo Pants',3799)">ADD TO BAG +</button></div>
+</div>
+
+<div class="product" data-type="active">
+<img src="https://images.unsplash.com/photo-1517438476312-10d79c077509?w=600" alt="Men's gym shorts">
+<div class="info"><span class="tag">TRAINING</span>
+<h3>Active Training Shorts</h3><div class="price">Rs. 1,999</div>
+<button onclick="add('Active Training Shorts',1999)">ADD TO BAG +</button></div>
+</div>
+
+</div>
+</section>
+
+<section class="story" id="story">
+<span class="eyebrow">THE BIZON STANDARD</span>
+<h2>SIMPLICITY<br>IS THE STATEMENT.</h2>
+<p>Thoughtful everyday clothing for men. Clean design, comfortable fits and timeless style.</p>
+</section>
+
+<footer>
+<h2>BIZON</h2>
+<p>MEN'S SPORTSWEAR & STREETWEAR</p>
+<p>MOVE DIFFERENT.</p>
+<p>© 2026 BIZON</p>
+</footer>
+
+<div id="bagPanel">
+<div class="panel">
+<button style="float:right" onclick="closeBag()">CLOSE ×</button>
+<h2>YOUR BAG</h2>
+<div id="items">Your bag is empty.</div>
+<h3 id="total">TOTAL: Rs. 0</h3>
+<button onclick="closeBag()">CONTINUE SHOPPING</button>
+</div>
+</div>
+
+<script>
+let cart=[];
+function add(name,price){
+cart.push({name,price});
+document.getElementById('count').textContent=cart.length;
+}
+function openBag(){
+document.getElementById('bagPanel').style.display='flex';
+showCart();
+}
+function closeBag(){
+document.getElementById('bagPanel').style.display='none';
+}
+function showCart(){
+document.getElementById('items').innerHTML=cart.length?
+cart.map((p,i)=>'<p>'+p.name+' — Rs. '+p.price.toLocaleString()+' <button onclick="removeItem('+i+')">REMOVE</button></p>').join(''):
+'Your bag is empty.';
+let total=cart.reduce((s,p)=>s+p.price,0);
+document.getElementById('total').textContent='TOTAL: Rs. '+total.toLocaleString();
+}
+function removeItem(i){
+cart.splice(i,1);
+document.getElementById('count').textContent=cart.length;
+showCart();
+}
+function filter(type,btn){
+document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+document.querySelectorAll('.product').forEach(p=>{
+p.style.display=type==='all'||p.dataset.type===type?'block':'none';
+});
+}
+</script>
+</body>
+</html>
