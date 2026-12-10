@@ -3,205 +3,313 @@
 <html lang="en">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BIZON | Premium Menswear</title>
+<title>BIZON | Vintage Streetwear</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f8f7f3;color:#25251f;font-family:Arial,sans-serif}
-header{
- display:flex;justify-content:space-between;align-items:center;
- padding:22px 20px;background:#f8f7f3;
- position:sticky;top:0;z-index:5;
- border-bottom:1px solid #e8e5dc
-}
-.logo{font-size:29px;font-weight:900;letter-spacing:7px}
-.nav{display:flex;gap:16px;font-size:11px;letter-spacing:1px}
-.nav a{color:#333;text-decoration:none}
-.bag{border:1px solid #333;background:transparent;padding:10px 13px}
-.hero{
- min-height:480px;padding:65px 25px;
- background:#eae6dc;display:flex;flex-direction:column;
- justify-content:center
-}
-.eyebrow{font-size:10px;letter-spacing:4px;color:#777}
-.hero h1{font-size:clamp(55px,12vw,90px);line-height:.92;margin:22px 0;font-weight:900}
-.hero p{font-size:14px;color:#666;line-height:1.7;max-width:270px}
-.cta{background:#292921;color:white;padding:15px 23px;border:0;width:max-content;margin-top:15px;font-size:11px;letter-spacing:2px}
-.strip{text-align:center;padding:15px;background:#d9d4c8;font-size:10px;letter-spacing:3px}
-.section{padding:30px 15px}
-.heading{display:flex;justify-content:space-between;align-items:center}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#171717;font-family:Arial,sans-serif}
+header{height:68px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:10;border-bottom:1px solid #eee}
+.logo{font-size:29px;font-weight:950;letter-spacing:6px}
+nav{display:flex;gap:15px}
+nav a{font-size:10px;color:#222;text-decoration:none;letter-spacing:1px}
+.bag{background:#171717;color:white;border:0;padding:11px;cursor:pointer}
+.promo{text-align:center;background:#f2f2f2;padding:14px 5px;font-size:10px;letter-spacing:1px}
+.hero{padding:55px 22px;background:linear-gradient(120deg,#e9e9e6,#f5f4f0);min-height:420px;display:flex;flex-direction:column;justify-content:center}
+.hero small{letter-spacing:4px;color:#666}
+.hero h1{font-size:clamp(65px,13vw,105px);line-height:.85;margin:24px 0;font-weight:950;letter-spacing:-5px}
+.hero p{font-size:13px;color:#666;line-height:1.7}
+.btn{background:#171717;color:white;padding:15px 24px;border:0;letter-spacing:2px;font-size:10px;width:max-content;cursor:pointer;margin-top:15px}
+.strip{text-align:center;padding:17px;background:#e7e5df;font-size:10px;letter-spacing:3px}
+.section{padding:28px 14px}
+.heading{display:flex;align-items:center;justify-content:space-between}
 .heading h2{font-size:23px;letter-spacing:2px}
 .heading span{font-size:10px;color:#888}
-.categories{display:flex;gap:9px;overflow:auto;padding:10px 0 20px}
-.categories button{background:transparent;border:1px solid #ccc;padding:10px 16px;white-space:nowrap;font-size:10px;letter-spacing:1px}
-.categories button.active{background:#292921;color:white;border-color:#292921}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.product{background:#efede6;overflow:hidden}
-.product img{width:100%;height:210px;object-fit:cover;display:block}
-.info{padding:13px}
-.tag{font-size:9px;letter-spacing:2px;color:#888}
-.info h3{font-size:14px;margin:9px 0}
+.search{width:100%;padding:14px;border:1px solid #ddd;margin:12px 0;outline:none}
+.filters{display:flex;gap:9px;overflow-x:auto;padding:12px 0 20px}
+.filters button{white-space:nowrap;padding:11px 17px;background:white;border:1px solid #ccc;font-size:10px;cursor:pointer}
+.filters button.active{background:#171717;color:white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.product{background:#f5f5f3;overflow:hidden}
+.photo{background:#f3f3f1;position:relative;overflow:hidden}
+.product img{width:100%;height:235px;object-fit:contain;background:#fff;display:block}
+.info{padding:12px}
+.tag{font-size:9px;color:#888;letter-spacing:2px}
+.info h3{font-size:13px;margin:9px 0;min-height:30px}
 .price{font-size:14px;font-weight:bold}
-.info button{
- width:100%;padding:12px;margin-top:12px;
- background:#292921;color:white;border:0;
- font-size:10px;letter-spacing:1px
-}
-.story{
- margin:20px 15px;background:#e9e5db;
- padding:45px 22px;text-align:center
-}
-.story h2{font-size:32px;letter-spacing:3px}
-.story p{color:#777;font-size:13px;line-height:1.8}
-footer{padding:35px 20px;background:#292921;color:#ccc;text-align:center}
-footer h2{color:white;font-size:30px;letter-spacing:8px}
-#bagPanel{
- display:none;position:fixed;inset:0;background:#0008;
- z-index:20;align-items:flex-end;justify-content:center
-}
-.panel{background:#f8f7f3;color:#25251f;width:100%;max-width:500px;padding:25px;border-radius:15px 15px 0 0}
-.panel button{padding:10px;border:0;background:#292921;color:white}
+.size{width:100%;padding:10px;margin-top:12px;background:white;border:1px solid #ccc}
+.add{width:100%;padding:13px;margin-top:8px;background:#171717;color:white;border:0;font-size:10px;letter-spacing:1px;cursor:pointer}
+.add:active{background:#555}
+.feature{margin:25px 14px;background:#222;color:white;padding:40px 20px;text-align:center}
+.feature h2{font-size:35px;letter-spacing:3px}
+.feature p{font-size:12px;color:#ccc;line-height:1.8}
+.story{padding:45px 22px;background:#efefec;text-align:center;margin:20px 14px}
+.story h2{font-size:30px;letter-spacing:3px}
+.story p{font-size:13px;color:#777;line-height:1.8}
+footer{background:#171717;color:#bbb;text-align:center;padding:35px 15px}
+footer h2{font-size:30px;color:white;letter-spacing:8px}
+#bagPanel{display:none;position:fixed;inset:0;background:#0009;z-index:30;align-items:flex-end;justify-content:center}
+.panel{background:white;padding:25px;width:100%;max-width:500px;max-height:85vh;overflow:auto;border-radius:15px 15px 0 0}
+.panel button{background:#171717;color:white;border:0;padding:10px}
+.close{float:right}
+.cartrow{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;padding:13px 0;font-size:12px;gap:10px}
+.empty{text-align:center;padding:25px;color:#777}
 @media(min-width:650px){
- .grid{grid-template-columns:repeat(3,1fr)}
- .section{padding:40px 7%}
- .hero{padding-left:10%;min-height:570px}
+.grid{grid-template-columns:repeat(3,1fr);gap:20px}
+.section{padding:45px 7%}
+.product img{height:340px}
+.hero{padding-left:10%;min-height:550px}
+.feature{margin:40px 7%;padding:65px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
 <div class="logo">BIZON</div>
-<nav class="nav">
+<nav>
 <a href="#shop">SHOP</a>
 <a href="#story">ABOUT</a>
 </nav>
 <button class="bag" onclick="openBag()">BAG (<span id="count">0</span>)</button>
 </header>
 
+<div class="promo">
+VINTAGE STREETWEAR · OVERSIZED FITS · BIZON
+</div>
+
 <section class="hero">
-<span class="eyebrow">BIZON / MEN'S COLLECTION</span>
-<h1>LESS<br>BUT<br>BETTER.</h1>
-<p>Everyday essentials. Premium comfort. Designed for movement.</p>
-<button class="cta" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">EXPLORE COLLECTION ↗</button>
+<small>BIZON / COLLECTION 01</small>
+<h1>VINTAGE<br>NEVER<br>ENDS.</h1>
+<p>Washed colours. Oversized fits.<br>Everyday streetwear for men.</p>
+<button class="btn" onclick="document.getElementById('shop').scrollIntoView()">SHOP COLLECTION ↗</button>
 </section>
 
-<div class="strip">MEN'S SPORTSWEAR · EVERYDAY STYLE · BIZON</div>
+<div class="strip">MEN'S STREETWEAR · VINTAGE WASH · OVERSIZED FITS</div>
 
 <section class="section" id="shop">
+
 <div class="heading">
-<h2>NEW ARRIVALS</h2>
-<span>COLLECTION 01</span>
+<h2>NEW COLLECTION</h2>
+<span>33 PRODUCTS</span>
 </div>
 
-<div class="categories">
+<input id="search" class="search" placeholder="SEARCH PRODUCTS..." oninput="render()">
+
+<div class="filters">
 <button class="active" onclick="filter('all',this)">ALL</button>
-<button onclick="filter('shirts',this)">T-SHIRTS</button>
-<button onclick="filter('pants',this)">PANTS</button>
-<button onclick="filter('active',this)">ACTIVEWEAR</button>
+<button onclick="filter('hoodies',this)">ZIP HOODIES</button>
+<button onclick="filter('pants',this)">SWEATPANTS</button>
+<button onclick="filter('sets',this)">MATCHING SETS</button>
 </div>
 
-<div class="grid">
+<div class="grid" id="products"></div>
+<p id="empty" style="display:none;text-align:center;padding:30px">NO PRODUCTS FOUND</p>
 
-<div class="product" data-type="shirts">
-<img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600" alt="Men's white t shirt">
-<div class="info"><span class="tag">ESSENTIALS</span>
-<h3>Classic White Tee</h3><div class="price">Rs. 2,499</div>
-<button onclick="add('Classic White Tee',2499)">ADD TO BAG +</button></div>
-</div>
+</section>
 
-<div class="product" data-type="shirts">
-<img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600" alt="Men's black t shirt">
-<div class="info"><span class="tag">EVERYDAY</span>
-<h3>Midnight Oversized Tee</h3><div class="price">Rs. 2,799</div>
-<button onclick="add('Midnight Oversized Tee',2799)">ADD TO BAG +</button></div>
-</div>
-
-<div class="product" data-type="shirts">
-<img src="https://images.unsplash.com/photo-1622445275463-afa2ab738c34?w=600" alt="Men's graphic tee">
-<div class="info"><span class="tag">STREETWEAR</span>
-<h3>Graphic Essential Tee</h3><div class="price">Rs. 2,999</div>
-<button onclick="add('Graphic Essential Tee',2999)">ADD TO BAG +</button></div>
-</div>
-
-<div class="product" data-type="pants">
-<img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600" alt="Men's joggers">
-<div class="info"><span class="tag">COMFORT</span>
-<h3>Relaxed Fit Joggers</h3><div class="price">Rs. 3,499</div>
-<button onclick="add('Relaxed Fit Joggers',3499)">ADD TO BAG +</button></div>
-</div>
-
-<div class="product" data-type="pants">
-<img src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600" alt="Men's cargo pants">
-<div class="info"><span class="tag">UTILITY</span>
-<h3>Classic Cargo Pants</h3><div class="price">Rs. 3,799</div>
-<button onclick="add('Classic Cargo Pants',3799)">ADD TO BAG +</button></div>
-</div>
-
-<div class="product" data-type="active">
-<img src="https://images.unsplash.com/photo-1517438476312-10d79c077509?w=600" alt="Men's gym shorts">
-<div class="info"><span class="tag">TRAINING</span>
-<h3>Active Training Shorts</h3><div class="price">Rs. 1,999</div>
-<button onclick="add('Active Training Shorts',1999)">ADD TO BAG +</button></div>
-</div>
-
-</div>
+<section class="feature">
+<small>THE VINTAGE EDIT</small>
+<h2>RELAXED<br>BY DESIGN.</h2>
+<p>Heavy fabrics. Washed finishes.<br>Oversized silhouettes.</p>
+<button class="btn" onclick="document.getElementById('shop').scrollIntoView()">EXPLORE NOW ↗</button>
 </section>
 
 <section class="story" id="story">
-<span class="eyebrow">THE BIZON STANDARD</span>
-<h2>SIMPLICITY<br>IS THE STATEMENT.</h2>
-<p>Thoughtful everyday clothing for men. Clean design, comfortable fits and timeless style.</p>
+<small>THE BIZON STANDARD</small>
+<h2>MADE TO<br>MOVE DIFFERENT.</h2>
+<p>Modern men's streetwear with vintage inspiration. Clean looks, relaxed fits and everyday comfort.</p>
 </section>
 
 <footer>
 <h2>BIZON</h2>
-<p>MEN'S SPORTSWEAR & STREETWEAR</p>
+<p>MEN'S STREETWEAR</p>
 <p>MOVE DIFFERENT.</p>
 <p>© 2026 BIZON</p>
 </footer>
 
-<div id="bagPanel">
+<div id="bagPanel" onclick="outside(event)">
 <div class="panel">
-<button style="float:right" onclick="closeBag()">CLOSE ×</button>
+<button class="close" onclick="closeBag()">CLOSE ×</button>
 <h2>YOUR BAG</h2>
-<div id="items">Your bag is empty.</div>
+<div id="items"></div>
 <h3 id="total">TOTAL: Rs. 0</h3>
 <button onclick="closeBag()">CONTINUE SHOPPING</button>
 </div>
 </div>
 
 <script>
+
+const products=[
+
+// ORIGINAL COLLECTION
+
+{name:"Vintage Navy Zip Hoodie",price:4499,type:"hoodies",tag:"VINTAGE WASH",image:"https://talishko.com/cdn/shop/files/talishko-vintage-washed-zip-up-hoodie-front-2.webp?v=1778863964&width=530"},
+{name:"Vintage Grey Zip Hoodie",price:4499,type:"hoodies",tag:"NEW ARRIVAL",image:"https://talishko.com/cdn/shop/files/talishko-vintage-washed-zip-up-hoodie-flat-lay.webp?v=1778863932&width=530"},
+{name:"Washed Black Zip Hoodie",price:4699,type:"hoodies",tag:"OVERSIZED",image:"https://cdn.everfulwholesale.com/image/300x300/7445302404522139685.webp"},
+{name:"Grey Baggy Sweatpants",price:3299,type:"pants",tag:"BESTSELLER",image:"https://www.zinntra.com/cdn/shop/files/dark-gray-baggy-wide-leg-sweatpants-fleece-flat.jpg?v=1761977569&width=1946"},
+{name:"Black Wide Leg Sweatpants",price:3299,type:"pants",tag:"EVERYDAY",image:"https://www.zinntra.com/cdn/shop/files/black-baggy-wide-leg-sweatpants-fleece-flat.jpg?v=1761977569&width=1946"},
+{name:"Grey Vintage Tracksuit",price:7499,type:"sets",tag:"MATCHING SET",image:"https://cdn.everfulwholesale.com/image/300x300/7445302404534871969.webp"},
+{name:"Black Vintage Tracksuit",price:7499,type:"sets",tag:"MATCHING SET",image:"https://cdn.everfulwholesale.com/image/300x300/7445302404522139685.webp"},
+{name:"Navy Washed Hoodie",price:4599,type:"hoodies",tag:"NEW DROP",image:"https://talishko.com/cdn/shop/files/talishko-vintage-washed-zip-up-hoodie-front-2.webp?v=1778863964&width=530"},
+
+// 25 NEW PRODUCTS
+
+{name:"Vintage Red Zip Hoodie",price:4599,type:"hoodies",tag:"VINTAGE WASH",image:"https://shophoodielondon.com/cdn/shop/files/f97ed8b765974e6bab0187d716ca3506_36344307-4330-486d-a886-9b9f7f60ddd1.png?v=1790476265&width=1400"},
+
+{name:"Sky Blue Zip Hoodie",price:4599,type:"hoodies",tag:"NEW COLOR",image:"https://shophoodielondon.com/cdn/shop/files/4684887bfc664d7d80a361e41d2ebf91_6e70640a-151a-4f57-b118-a27d13559663.png?v=1790476267&width=1400"},
+
+{name:"Washed Red Hoodie",price:4699,type:"hoodies",tag:"VINTAGE",image:"https://shophoodielondon.com/cdn/shop/files/5118a71b5e3c443a9ad2415919ccb2ed_a7cbeda1-c7f8-4181-906f-bdceb994554d.png?v=1790476265&width=1400"},
+
+{name:"Blackish Green Hoodie",price:4599,type:"hoodies",tag:"OVERSIZED",image:"https://shophoodielondon.com/cdn/shop/files/3454949126b949818235092c7f21745c_ca7cf024-da39-4c8f-9cb3-153cc6e3c676.png?v=1790476265&width=1400"},
+
+{name:"Haze Blue Hoodie",price:4599,type:"hoodies",tag:"NEW DROP",image:"https://shophoodielondon.com/cdn/shop/files/40d07327776f4f84b4986a84616edd1b_94465268-6e46-4945-81ba-cfb466d3205a.png?v=1790476266&width=1400"},
+
+{name:"Vintage Black Hoodie",price:4799,type:"hoodies",tag:"BESTSELLER",image:"https://shophoodielondon.com/cdn/shop/files/3c52320c1a0047979cc2451ed637c5aa_afe5ab63-25d0-4491-93be-da28233a9e08.png?v=1790476265&width=1400"},
+
+{name:"Dark Grey Zip Hoodie",price:4499,type:"hoodies",tag:"ESSENTIALS",image:"https://shophoodielondon.com/cdn/shop/files/7359c18cd0274692980ca7cb4cea2197_fce362bd-1ef5-462e-a657-273d0ccdb9d5.png?v=1790476266&width=1400"},
+
+{name:"Washed Blue Hoodie",price:4699,type:"hoodies",tag:"VINTAGE",image:"https://shophoodielondon.com/cdn/shop/files/180a922dc7bb4737a6cfe0e51fb2e981_aa9b59ee-1064-4979-9a5f-9b03fe53d3c4.png?v=1790476266&width=1400"},
+
+{name:"Grey Blue Zip Hoodie",price:4599,type:"hoodies",tag:"LIMITED EDITION",image:"https://shophoodielondon.com/cdn/shop/files/c39b3362fe92452da4e8f03df6d0409b_64290095-3120-4ff9-9408-03172a5b9420.png?v=1790476265&width=1400"},
+
+{name:"Vintage Red Sweatpants",price:3299,type:"pants",tag:"BAGGY FIT",image:"https://shophoodielondon.com/cdn/shop/files/9865ac4840824aab8a10f932f60ee785_03ca7f3d-4afd-411d-a2d0-36c6662ccc14.png?v=1790476265&width=1400"},
+
+{name:"Sky Blue Sweatpants",price:3299,type:"pants",tag:"RELAXED FIT",image:"https://shophoodielondon.com/cdn/shop/files/e39d40f9e47947e38e59e1d2f891a57a_e5034a93-edc5-40f7-97e7-b56f5c3faada.png?v=1790476265&width=1400"},
+
+{name:"Washed Red Sweatpants",price:3399,type:"pants",tag:"VINTAGE",image:"https://shophoodielondon.com/cdn/shop/files/7214fc77ed67467693422271575d4b12_039817fb-ad52-44fb-a18e-9cc9c1df8766.png?v=1790476265&width=1400"},
+
+{name:"Olive Sweatpants",price:3399,type:"pants",tag:"EVERYDAY",image:"https://shophoodielondon.com/cdn/shop/files/480bc222cbdf4351aa0a6e195a425866_5b3d20c4-37d8-43fb-87eb-a1b01ce42b5f.png?v=1790476264&width=1400"},
+
+{name:"Haze Blue Sweatpants",price:3299,type:"pants",tag:"BAGGY FIT",image:"https://shophoodielondon.com/cdn/shop/files/8aec73f421234f81835678f57ffa65c0_367a7587-1012-4cb8-96d0-88f7aea213f3.png?v=1790476265&width=1400"},
+
+{name:"Black Baggy Sweatpants",price:3499,type:"pants",tag:"BESTSELLER",image:"https://shophoodielondon.com/cdn/shop/files/995f3253e11748daae3f5fce44dcb87a_f218c44f-0de8-47cd-be2b-4339e7dd8fd1.png?v=1790476265&width=1400"},
+
+{name:"Dark Grey Sweatpants",price:3299,type:"pants",tag:"ESSENTIALS",image:"https://shophoodielondon.com/cdn/shop/files/1fb2ca772c1e4b49ab07bf7b11b71377_65f3dfcb-fcf5-42ad-9af4-7ba04add7f54.png?v=1790476265&width=1400"},
+
+{name:"Washed Blue Sweatpants",price:3399,type:"pants",tag:"VINTAGE",image:"https://shophoodielondon.com/cdn/shop/files/413d768fafdf4718a4b7dfc1450d332f_3f433965-0d8a-47c9-8dba-96b3566a445c.png?v=1790476265&width=1400"},
+
+{name:"Grey Blue Sweatpants",price:3299,type:"pants",tag:"RELAXED FIT",image:"https://shophoodielondon.com/cdn/shop/files/6e9c22c8814f40e2adde20fd5b1c7693_1aa37be5-05e0-4674-a7ab-85573e1cfd70.png?v=1790476265&width=1400"},
+
+{name:"Vintage Navy Matching Set",price:7499,type:"sets",tag:"MATCHING SET",image:"https://shophoodielondon.com/cdn/shop/files/image-064ae4ff-6bab-46e6-b0e3-780ff683337c_4de465bb-65d3-4986-b9e3-a2a262e79336.png?v=1790470199&width=1856"},
+
+{name:"Washed Grey Matching Set",price:7499,type:"sets",tag:"NEW COLLECTION",image:"https://shophoodielondon.com/cdn/shop/files/image-fa452199-2afc-42aa-bd80-bbeda385d0ee_86cd9f00-8b8a-43dd-9846-c2f8e747d2a0.png?v=1790470199&width=1856"},
+
+{name:"Red Vintage Matching Set",price:7699,type:"sets",tag:"LIMITED DROP",image:"https://shophoodielondon.com/cdn/shop/files/image-064ae4ff-6bab-46e6-b0e3-780ff683337c_4de465bb-65d3-4986-b9e3-a2a262e79336.png?v=1790470199&width=1856"},
+
+{name:"Black Streetwear Matching Set",price:7499,type:"sets",tag:"STREETWEAR",image:"https://shophoodielondon.com/cdn/shop/files/image-fa452199-2afc-42aa-bd80-bbeda385d0ee_86cd9f00-8b8a-43dd-9846-c2f8e747d2a0.png?v=1790470199&width=1856"},
+
+{name:"Haze Blue Matching Set",price:7599,type:"sets",tag:"OVERSIZED",image:"https://shophoodielondon.com/cdn/shop/files/image-064ae4ff-6bab-46e6-b0e3-780ff683337c_4de465bb-65d3-4986-b9e3-a2a262e79336.png?v=1790470199&width=1856"},
+
+{name:"Washed Blue Matching Set",price:7599,type:"sets",tag:"VINTAGE WASH",image:"https://shophoodielondon.com/cdn/shop/files/image-fa452199-2afc-42aa-bd80-bbeda385d0ee_86cd9f00-8b8a-43dd-9846-c2f8e747d2a0.png?v=1790470199&width=1856"},
+
+{name:"Dark Grey Matching Set",price:7499,type:"sets",tag:"BIZON ESSENTIALS",image:"https://shophoodielondon.com/cdn/shop/files/image-064ae4ff-6bab-46e6-b0e3-780ff683337c_4de465bb-65d3-4986-b9e3-a2a262e79336.png?v=1790470199&width=1856"}
+
+];
+
 let cart=[];
-function add(name,price){
-cart.push({name,price});
-document.getElementById('count').textContent=cart.length;
+let category="all";
+
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+
+let filtered=products.filter(p=>
+(category==="all"||p.type===category)&&
+p.name.toLowerCase().includes(q)
+);
+
+let html="";
+
+filtered.forEach(p=>{
+let i=products.indexOf(p);
+
+html+=`
+<div class="product">
+<div class="photo">
+<img src="${p.image}" alt="${p.name}" loading="lazy"
+onerror="this.onerror=null;this.src='https://placehold.co/500x600/f2f2f2/333?text=BIZON+PRODUCT'">
+</div>
+<div class="info">
+<span class="tag">${p.tag}</span>
+<h3>${p.name}</h3>
+<div class="price">Rs. ${p.price.toLocaleString()}</div>
+
+<select class="size" id="size${i}">
+<option value="">SELECT SIZE</option>
+<option value="S">SMALL / S</option>
+<option value="M">MEDIUM / M</option>
+<option value="L">LARGE / L</option>
+<option value="XL">X-LARGE / XL</option>
+<option value="XXL">XX-LARGE / XXL</option>
+</select>
+
+<button class="add" onclick="add(${i})">ADD TO BAG +</button>
+</div>
+</div>`;
+});
+
+document.getElementById("products").innerHTML=html;
+document.getElementById("empty").style.display=filtered.length?"none":"block";
 }
+
+function filter(c,b){
+category=c;
+document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
+render();
+}
+
+function add(i){
+let size=document.getElementById("size"+i).value;
+
+if(!size){
+alert("Please select your size first");
+return;
+}
+
+cart.push({...products[i],size});
+document.getElementById("count").textContent=cart.length;
+openBag();
+}
+
 function openBag(){
-document.getElementById('bagPanel').style.display='flex';
+document.getElementById("bagPanel").style.display="flex";
 showCart();
 }
+
 function closeBag(){
-document.getElementById('bagPanel').style.display='none';
+document.getElementById("bagPanel").style.display="none";
 }
-function showCart(){
-document.getElementById('items').innerHTML=cart.length?
-cart.map((p,i)=>'<p>'+p.name+' — Rs. '+p.price.toLocaleString()+' <button onclick="removeItem('+i+')">REMOVE</button></p>').join(''):
-'Your bag is empty.';
-let total=cart.reduce((s,p)=>s+p.price,0);
-document.getElementById('total').textContent='TOTAL: Rs. '+total.toLocaleString();
+
+function outside(e){
+if(e.target.id==="bagPanel")closeBag();
 }
+
 function removeItem(i){
 cart.splice(i,1);
-document.getElementById('count').textContent=cart.length;
+document.getElementById("count").textContent=cart.length;
 showCart();
 }
-function filter(type,btn){
-document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
-document.querySelectorAll('.product').forEach(p=>{
-p.style.display=type==='all'||p.dataset.type===type?'block':'none';
+
+function showCart(){
+let html="";
+
+cart.forEach((p,i)=>{
+html+=`
+<div class="cartrow">
+<div><b>${p.name}</b><br>Size: ${p.size}<br>Rs. ${p.price.toLocaleString()}</div>
+<button onclick="removeItem(${i})">REMOVE</button>
+</div>`;
 });
+
+document.getElementById("items").innerHTML=html||'<div class="empty">YOUR BAG IS EMPTY</div>';
+
+let total=cart.reduce((s,p)=>s+p.price,0);
+document.getElementById("total").textContent="TOTAL: Rs. "+total.toLocaleString();
 }
+
+render();
+
 </script>
 </body>
 </html>
